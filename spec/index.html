@@ -1938,12 +1938,17 @@
   <p>If a <a>subgraph</a> E' of G is an instance of E then G entails E' which entails E,
     so G entails E. Now suppose G entails E, and consider the
     <a href="http://en.wikipedia.org/wiki/Herbrand_interpretation">Herbrand interpretation</a> I of G defined as follows.
-    IR contains the <a>names</a>, triple terms, and blank nodes which appear in the graph, with I(n)=n
-    for each <a>name</a> n and IT(s,p,o)=&lt;s,p,o&gt;; n is in IP and &lt;a, b&gt; is in IEXT(n), only when the triple &lt;a n b&gt; is in the graph.
-    (For IRIs which do not occur in the graph, assign them values in IR at random.)
-    I <a>satisfies</a> every triple &lt;s p o&gt; in E; that is,
-    for some mapping A from the blank nodes of E to the vocabulary of G,
-    the triple &lt;[I+A](s) I(p) [I+A](o)&gt; occurs in G. But this is an instance of &lt;s p o&gt;
+    IP is the set of all n such that some triple &lt;a n b&gt; appears in G.
+    IR is the smallest set that contains the <a>names</a> and blank nodes which appear in G
+    and that contains &lt;s,p,o&gt; whenever s and o are in IR and p is in IP.
+    I(n)=n for each <a>name</a> n, IT(s,p,o)=&lt;s,p,o&gt;, and
+    IEXT(n) is the set of all &lt;a,b&gt; such that the triple &lt;a n b&gt; is in G.
+    (For IRIs which do not occur in G, assign them values in IR at random.)
+    IT is injective, and the triple terms appearing in G denote themselves.
+    With A(b)=b for every blank node b appearing in G, I <a>satisfies</a> G;
+    hence I satisfies E. So there is a mapping A from the blank nodes appearing in E to IR
+    such that for every triple &lt;s p o&gt; in E,
+    the triple &lt;[I+A](s) I(p) [I+A](o)&gt; is in G. But this is an instance of &lt;s p o&gt;
     under the instance mapping A; so an instance of E is a <a>subgraph</a> of G. QED.</p>
 
   <p class="fact">if E is lean and E' is a proper instance of E, then E does not simply entail E'.</p>
