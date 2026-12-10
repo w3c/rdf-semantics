@@ -1862,18 +1862,21 @@
 
   <p>With the generalized syntax, these rules are postulated to be complete for both RDF and RDFS entailment. Stated exactly:</p>
 
-  <p>Let S and E be RDF graphs. Define the <dfn>generalized RDF (RDFS) closure</dfn> <strong>of S towards E</strong>
+  <p>Let S and E be RDF graphs, and let D={<code>rdf:langString</code>, <code>rdf:dirLangString</code>, <code>xsd:string</code>}.
+    Define the <dfn>generalized RDF (RDFS) closure</dfn> <strong>of S towards E</strong>
     to be the set obtained by the following procedure.</p>
 
   <ol>
     <li>Add to S all the RDF (and RDFS) axiomatic triples which do not contain any container membership property IRI.</li>
-    <li>For each container membership property IRI which occurs in E, add the RDF (and RDFS) axiomatic triples which contain that IRI.</li>
+    <li>For each container membership property IRI which occurs in S or E, add the RDF (and RDFS) axiomatic triples which contain that IRI.</li>
     <li>If no triples were added in step 2, add the RDF (and RDFS) axiomatic triples which contain <code>rdf:_1</code>.</li>
-    <li>Apply the rule GrdfD1 (and rdfs1 and rdfs4) but using E instead of S in the antecedent.</li>
-    <li> Apply rule <a>Grdfs14</a>. </li>
-    <li>Apply the rules <a>GrdfD1</a>, <a>rdfD1a</a>, and <a>rdfD2</a> (and the rules <a>rdfs1</a> through <a>rdfs13</a>),
-      with D={<code>rdf:langString</code>, <code>rdf:dirLangString</code>, <code>xsd:string</code>},
+    <li>For each ddd in D, add the triple <code>_:nnn rdf:type</code> ddd <code>.</code> given by rule <a>rdfD1a</a>,
+      using for each ddd a distinct blank node _:nnn that does not occur in S or E.</li>
+    <li>Apply the rule <a>GrdfD1</a> (and <a>rdfs1</a> and <a>rdfs4</a>) but using E instead of S in the antecedent.</li>
+    <li>Apply the rules <a>GrdfD1</a> and <a>rdfD2</a> (and the rules <a>rdfs1</a> through <a>rdfs13</a>)
       to the set in all possible ways, to exhaustion.</li>
+    <li>(Apply rule <a>Grdfs14</a> to the set in all possible ways, once,
+      and then apply the rules of step 6 again, to exhaustion.)</li>
   </ol>
 
   <p>If these rules are complete, they would give rise to the following completeness result:</p>
