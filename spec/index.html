@@ -391,7 +391,7 @@
     ex:b ex:q _:x .</code><br/></p>
 
     <p>The graph for this new document contains three nodes, because
-      the two occurrences of the blank node identifier "<code>_:x</code>
+      the two occurrences of the blank node identifier "<code>_:x</code>"
       now occur in a common identifier scope, and thus identify the same blank node,
       as shown below:</p>
 
@@ -1729,11 +1729,7 @@
 <section id="entailment_rules" class="informative appendix">
   <h2>Entailment rules</h2>
 
-<p> <em> Note: This section is carried over from RDF 1.1 and is included here to show how sound and complete inference rules might be constructed for the current versions of RDF and RDFS.  It is believed that at most minor changes to the entailment rules here will be needed for sound and complete RDF and RDFS entailment. </em> </p>
-
-
-  <p>(<em>This section is based on work described more fully in two papers by ter Horst, </em>[[HORST04]]<em> and </em>[[HORST05]]<em>,
-    which should be consulted for technical details and proofs.</em>) </p>
+<p> <em> Note: This section is mostly carried over from RDF 1.1.  It is believed that the slightly modified rules here are sound and complete RDF and RDFS entailment, but this has not yet been proven.  The rules are based on work in two papers by ter Horst, </em>[[HORST04]]<em> and </em>[[HORST05]]<em>, which should be consulted for technical details and proofs.</em> </p>
 
   <p>The RDF and RDFS entailment patterns listed in the above tables can be viewed
     as left-to-right rules which add the entailed conclusion to a graph.
